@@ -1,0 +1,38 @@
+{
+  "executionException": {
+    "fpmlVersion": "5-13",
+    "header": {
+      "messageId": {
+        "value": "BO-EX-1",
+        "messageIdScheme": "http://www.ing.lu/api-fx-deal-backoffice/messageId"
+      },
+      "inReplyTo": {
+        "value": "FX456a789b",
+        "messageIdScheme": "http://www.matchingservice.com/coding-scheme/messageId"
+      },
+      "sentBy": "API-FX-DEAL-BACKOFFICE",
+      "sendTo": [
+        {
+          "value": "ABN",
+          "messageAddressScheme": "http://www.matchingservice.com/partyId"
+        }
+      ],
+      "creationTimestamp": "2026-12-20T01:40:00+01:00"
+    },
+    "correlationId": {
+      "value": "FX987",
+      "correlationIdScheme": "http://www.matchingservice.com/coding-scheme/correlationId"
+    },
+    "sequenceNumber": 1,
+    "reason": [
+      {
+        "reasonCode": "TradeNotFound",
+        "location": {
+          "value": "/executionNotification/party[@id='party2']/partyId",
+          "locationType": "xpath"
+        },
+        "description": "Counterparty LEI 213800QILIUD4ROSUO03 is not known by the back office"
+      }
+    ]
+  }
+}

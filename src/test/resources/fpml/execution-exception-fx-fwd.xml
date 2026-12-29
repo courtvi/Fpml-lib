@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<executionException xmlns="http://www.fpml.org/FpML-5/confirmation" fpmlVersion="5-13">
+  <header>
+    <messageId messageIdScheme="http://www.ing.lu/api-fx-deal-backoffice/messageId">BO-EX-1</messageId>
+    <inReplyTo messageIdScheme="http://www.matchingservice.com/coding-scheme/messageId">FX456a789b</inReplyTo>
+    <sentBy>API-FX-DEAL-BACKOFFICE</sentBy>
+    <sendTo messageAddressScheme="http://www.matchingservice.com/partyId">ABN</sendTo>
+    <creationTimestamp>2026-12-20T01:40:00+01:00</creationTimestamp>
+  </header>
+  <correlationId correlationIdScheme="http://www.matchingservice.com/coding-scheme/correlationId">FX987</correlationId>
+  <sequenceNumber>1</sequenceNumber>
+  <reason>
+    <reasonCode>TradeNotFound</reasonCode>
+    <location locationType="xpath">/executionNotification/party[@id='party2']/partyId</location>
+    <description>Counterparty LEI 213800QILIUD4ROSUO03 is not known by the back office</description>
+  </reason>
+</executionException>

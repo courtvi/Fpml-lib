@@ -1,0 +1,74 @@
+{
+  "executionAcknowledgement": {
+    "fpmlVersion": "5-13",
+    "header": {
+      "messageId": {
+        "value": "BO-ACK-1",
+        "messageIdScheme": "http://www.ing.lu/api-fx-deal-backoffice/messageId"
+      },
+      "inReplyTo": {
+        "value": "FX456a789b",
+        "messageIdScheme": "http://www.matchingservice.com/coding-scheme/messageId"
+      },
+      "sentBy": "API-FX-DEAL-BACKOFFICE",
+      "sendTo": [
+        {
+          "value": "ABN",
+          "messageAddressScheme": "http://www.matchingservice.com/partyId"
+        }
+      ],
+      "creationTimestamp": "2026-12-20T01:30:00+01:00"
+    },
+    "correlationId": {
+      "value": "FX987",
+      "correlationIdScheme": "http://www.matchingservice.com/coding-scheme/correlationId"
+    },
+    "sequenceNumber": 1,
+    "tradeReferenceInformation": {
+      "partyTradeIdentifier": [
+        {
+          "partyReference": {
+            "href": "party1"
+          },
+          "tradeId": [
+            {
+              "value": "ABN1234",
+              "tradeIdScheme": "http://www.abn-amro.com/fx/trade-id"
+            }
+          ]
+        },
+        {
+          "partyReference": {
+            "href": "party2"
+          },
+          "tradeId": [
+            {
+              "value": "DB5678",
+              "tradeIdScheme": "http://www.db.com/fx/trade-id"
+            }
+          ]
+        }
+      ]
+    },
+    "party": [
+      {
+        "id": "party1",
+        "partyId": [
+          {
+            "value": "BFXS5XCH7N0Y05NIXW11",
+            "partyIdScheme": "http://www.fpml.org/coding-scheme/external/iso17442"
+          }
+        ]
+      },
+      {
+        "id": "party2",
+        "partyId": [
+          {
+            "value": "213800QILIUD4ROSUO03",
+            "partyIdScheme": "http://www.fpml.org/coding-scheme/external/iso17442"
+          }
+        ]
+      }
+    ]
+  }
+}

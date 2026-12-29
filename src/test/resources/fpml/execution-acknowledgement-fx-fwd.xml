@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<executionAcknowledgement xmlns="http://www.fpml.org/FpML-5/confirmation" fpmlVersion="5-13">
+  <header>
+    <messageId messageIdScheme="http://www.ing.lu/api-fx-deal-backoffice/messageId">BO-ACK-1</messageId>
+    <inReplyTo messageIdScheme="http://www.matchingservice.com/coding-scheme/messageId">FX456a789b</inReplyTo>
+    <sentBy>API-FX-DEAL-BACKOFFICE</sentBy>
+    <sendTo messageAddressScheme="http://www.matchingservice.com/partyId">ABN</sendTo>
+    <creationTimestamp>2026-12-20T01:30:00+01:00</creationTimestamp>
+  </header>
+  <correlationId correlationIdScheme="http://www.matchingservice.com/coding-scheme/correlationId">FX987</correlationId>
+  <sequenceNumber>1</sequenceNumber>
+  <tradeReferenceInformation>
+    <partyTradeIdentifier>
+      <partyReference href="party1"/>
+      <tradeId tradeIdScheme="http://www.abn-amro.com/fx/trade-id">ABN1234</tradeId>
+    </partyTradeIdentifier>
+    <partyTradeIdentifier>
+      <partyReference href="party2"/>
+      <tradeId tradeIdScheme="http://www.db.com/fx/trade-id">DB5678</tradeId>
+    </partyTradeIdentifier>
+  </tradeReferenceInformation>
+  <party id="party1">
+    <partyId partyIdScheme="http://www.fpml.org/coding-scheme/external/iso17442">BFXS5XCH7N0Y05NIXW11</partyId>
+  </party>
+  <party id="party2">
+    <partyId partyIdScheme="http://www.fpml.org/coding-scheme/external/iso17442">213800QILIUD4ROSUO03</partyId>
+  </party>
+</executionAcknowledgement>
