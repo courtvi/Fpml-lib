@@ -2,7 +2,17 @@
 
 ## Introduction à FpML
 
-FpML (*Financial products Markup Language*) est le standard XML d'échange d'informations sur les dérivés de gré à gré (OTC) : produits de taux, de crédit, d'actions, de change, de matières premières, etc. Il est maintenu par l'ISDA (*International Swaps and Derivatives Association*) et publié sous une licence publique : les schémas XSD, la documentation et les exemples sont librement utilisables.
+FpML (*Financial products Markup Language*) est le standard d'échange d'informations métier pour la négociation et le traitement électroniques des produits financiers : swaps, dérivés, produits structurés et produits de change (FX). Fondé sur XML, il est publié sous une licence libre (*FpML Public License*) et maintenu par l'ISDA (*International Swaps and Derivatives Association*).
+
+**Objectif.** Automatiser la circulation de l'information entre tous les acteurs du marché des dérivés (contreparties et clients), quels que soient les logiciels et les infrastructures qu'ils utilisent.
+
+**Couverture.** D'abord centré sur la description des dérivés de taux, le standard couvre aujourd'hui en détail les différentes classes d'actifs dérivés ainsi que de nombreux processus métier avant, pendant et après la négociation. Il s'est étendu aux prêts commerciaux, aux obligations et aux opérations de repo, et depuis la version 5.7 il représente aussi des documents juridiques, à commencer par le CSA standardisé.
+
+**Intérêt.** FpML est conçu pour être modulaire, simple à utiliser et compréhensible par les professionnels de la finance :
+- les instruments sont décrits dans un format lisible à la fois par les machines et par les humains, ce qui permet la communication de système à système ;
+- les informations s'échangent facilement entre applications hétérogènes, de nombreux éditeurs proposant des solutions qui prennent en charge FpML ;
+- les coûts de traitement baissent, grâce à des échanges entre applications et des mises en œuvre moins coûteux ;
+- l'automatisation réduit les risques opérationnels.
 
 **Versions.** FpML est publié par versions (ici la 5.13). Chaque version passe par des *Working Drafts*, puis une *Recommendation* (REC), éventuellement révisée (REC2…). La librairie s'appuie sur la 5.13 REC1 ; les XSD fournis sont ceux de cette version.
 
@@ -17,17 +27,30 @@ FpML (*Financial products Markup Language*) est le standard XML d'échange d'inf
 | **Transparency** | Publication des informations de prix des transactions exécutées ; ne couvre que l'économie principale des opérations standardisées. |
 | **Legal** | Documentation juridique, introduite en FpML 5.7 ; le premier document représenté est le *Standard Credit Support Annex* (SCSA), dont on décrit les choix et variables, pas les clauses complètes. |
 
-Un jeu de schémas « maître » (*Master Schema*) rassemble l'ensemble des définitions dont les vues sont dérivées ; ce n'est pas une vue utilisée pour les échanges. Pour Recordkeeping et Transparency, FpML indique que le jeu de messages de reporting réglementaire hérité de la 5.11 ne devrait plus guère évoluer.
-
-La librairie couvre la vue **Confirmation** (espace de noms `http://www.fpml.org/FpML-5/confirmation`).
-
 **Documents et messages.** Un fichier FpML a un élément racine unique, d'un type qui étend `Document` : soit un document de données (`dataDocument`), soit un **message** d'un processus métier (`executionNotification`, `requestConfirmation`…). Un message a un en-tête (`header` : identifiant, émetteur, destinataires, horodatage), des éléments de corrélation qui relient les messages d'un même échange (`correlationId`, `sequenceNumber`), puis son contenu métier (le `trade`, les `party`…). L'attribut `fpmlVersion` (`5-13`) est obligatoire.
 
 **Organisation des XSD.** Les types sont répartis par domaine : `fpml-shared` (types communs : montants, dates, parties…), `fpml-doc` (trade, document), `fpml-msg` (messages, en-têtes), `fpml-fx` (produits de change), `fpml-business-events` et `fpml-confirmation-processes` (événements et messages des processus), `fpml-enum` (énumérations), etc. ; `fpml-main` les rassemble tous.
 
 **Schemes (codifications).** De nombreuses valeurs sont des chaînes accompagnées d'un attribut `...Scheme` qui donne l'URI de la liste de codes utilisée (par exemple `partyIdScheme`, `reasonCodeScheme`). FpML publie ses propres listes (*coding schemes*) ; une organisation peut aussi utiliser les siennes.
 
+## Périmètre de la librairie
+
 Référence : FpML 5.13, vue Confirmation (XSD REC1 fournis dans `src/main/resources/xsd/fpml-5-13/confirmation`). Les éléments racines sont déclarés dans `fpml-confirmation-processes-5-13.xsd` ; leurs types viennent de plusieurs XSD (`fpml-confirmation-processes`, `fpml-msg`, `fpml-doc`, `fpml-shared`, `fpml-fx`).
+
+**Vue couverte** : Confirmation, espace de noms `http://www.fpml.org/FpML-5/confirmation`.
+
+**Échange de messages** : les cinq messages du flux d'exécution entre frontOffice et backOffice, détaillés plus bas :
+
+| Message | Sens | Classe Fpml-lib |
+|---|---|---|
+| `executionNotification` (nouveau deal ou correction) | frontOffice → backOffice | `confirmationprocesses.ExecutionNotification` |
+| `executionRetracted` | frontOffice → backOffice | `confirmationprocesses.ExecutionRetracted` |
+| `executionAcknowledgement` | backOffice → frontOffice | `confirmationprocesses.EventRequestAcknowledgement` |
+| `executionException` | backOffice → frontOffice | `msg.ExceptionMessage` |
+
+**Produits** : **FX SPOT** et **FX FORWARD** (y compris le forward non livrable, NDF), tous deux représentés par le produit FpML `fxSingleLeg` (classe `fx.FxSingleLeg`), détaillés dans la section « Produits FX : spot et forward ».
+
+**Hors périmètre** : les autres produits FX (`fxSwap`, `fxOption`, `fxDigitalOption`…) et les autres produits dérivés, ainsi que les autres messages de la vue Confirmation (confirmation, clearing, allocation, consentement…).
 
 > **État** : la librairie Fpml-lib sait **construire** les cinq messages en Java : les constructeurs et les setters appliquent les règles du XSD (éléments obligatoires, listes `+`, choix, éléments qui vont ensemble) et refusent un message invalide par une `IllegalArgumentException`.
 
